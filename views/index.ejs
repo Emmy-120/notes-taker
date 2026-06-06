@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/style.css">
+    <title>My Reading Notes</title>
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <div>
+                <p class="eyebrow">Reading Notes</p>
+                <h1>Warm, easy notes for every book you read</h1>
+                <p class="hero-text">Keep track of what moved you, what you learned, and what you want to revisit later.</p>
+            </div>
+            <div class="stats-card">
+                <span>Notes saved</span>
+                <strong><%= notes ? notes.length : 0 %></strong>
+            </div>
+        </header>
+
+        <main class="content-grid">
+            <section class="note-form-card">
+                <h2>Add a new note</h2>
+                <p>Write something about the book you're reading today.</p>
+                <form action="/notes" method="POST" class="note-form">
+                    <label for="topic">Note title</label>
+                    <input id="topic" type="text" name="topic" placeholder="What is this note about?" required>
+
+                    <label for="bookTitle">Book title</label>
+                    <input id="bookTitle" type="text" name="bookTitle" placeholder="e.g. Harry Potter and the Philosopher's Stone">
+
+                    <div class="cover-preview-panel">
+                        <div class="cover-preview-copy">
+                            <p><strong>Cover preview</strong></p>
+                            <p class="preview-help">Enter the book title above to preview its cover before saving.</p>
+                        </div>
+                        <div class="cover-preview-image">
+                            <img id="coverPreview" src="" alt="Book cover preview" hidden>
+                            <div id="coverPlaceholder" class="cover-placeholder">No preview yet</div>
+                        </div>
+                    </div>
+
+                    <label for="content">Note details</label>
+                    <textarea id="content" name="content" placeholder="Your thoughts, page number, or favorite quote..." required></textarea>
+
+                    <button type="submit">Save note</button>
+                </form>
+            </section>
+
+            <section class="notes-list">
+                <div class="section-header">
+                    <h2>Your notes</h2>
+                    <p>All of your reading notes are stored here in one cozy place.</p>
+                </div>
+
+                <% if (notes && notes.length) { %>
+                    <div class="cards-grid">
+                        <% notes.forEach(note => { %>
+                            <article class="note-card">
+                                <% if (note.cover_url) { %>
+                                    <img class="book-cover" src="<%= note.cover_url %>" alt="Book cover for <%= note.topic %>">
+                                <% } %>
+                                <div class="note-body">
+                                    <h3><%= note.topic %></h3>
+                                    <p><%= note.content %></p>
+                                    <% if (note.created_at) { %>
+                                        <small>Saved on <%= new Date(note.created_at).toLocaleDateString() %></small>
+                                    <% } %>
+                                </div>
+                            </article>
+                        <% }) %>
+                    </div>
+                <% } else { %>
+                    <div class="empty-state">
+                        <p>No notes yet. Add your first reading note to get started.</p>
+                    </div>
+                <% } %>
+            </section>
+        </main>
+    </div>
+
+    <script src="/script.js"></script>
+</body>
+</html>
